@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { Session } from "next-auth";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useEffect } from "react";
 
 type User = NonNullable<Session["user"]>;
@@ -62,26 +62,7 @@ export const useSyncAuthStore = () => {
     }
   }, [session, status, setAuth]);
 
-  // Check for session expiry every minute
-  useEffect(() => {
-    if (status !== "authenticated") return;
-
-    const interval = setInterval(() => {
-      try {
-        if (checkSessionExpiry()) {
-          // Only access localStorage on client side
-          if (typeof window !== "undefined") {
-            localStorage.removeItem("userData");
-            localStorage.removeItem("userRole");
-          }
-          // Sign out
-          signOut({ callbackUrl: "/login" });
-        }
-      } catch (error) {
-        console.error("Session expiry check error:", error);
-      }
-    }, 60000); // Check every minute
-
-    return () => clearInterval(interval);
-  }, [status, checkSessionExpiry]);
+  // Note: Redundant session expiry setInterval polling loop has been removed.
+  // Global session expiry is already handled comprehensively by useSessionExpiry()
+  // within the root Providers.tsx component, avoiding duplicate interval loops on the CPU.
 };
