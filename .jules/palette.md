@@ -1,0 +1,3 @@
+## 2025-03-05 - Authenticated Shell Interactive Element Accessibility
+**Learning:** Icon-only buttons or profile buttons on the persistent global application Shell/TopBar are frequently overlooked for accessibility. Standard screen readers struggle to parse pure visual indicator icons (e.g., Notification bells, hamburger menus, and avatar images) without explicit accessibility properties like `aria-label`, `aria-expanded`, and `aria-haspopup`. Adding these properties ensures seamless keyboard navigability and compatibility with assistive tech on every single page.
+**Action:** Always include appropriate ARIA attributes (`aria-label`, `aria-haspopup`, `aria-expanded`) on all global header/sidebar toggle buttons and icon buttons.
