@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
@@ -11,7 +11,14 @@ interface MenuItemProps {
   isSidebarOpen: boolean;
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
+/**
+ * MenuItem Component
+ *
+ * Optimized with React.memo to prevent unnecessary re-renders of navigation items.
+ * Since sidebar state (open/close) or user roles change infrequently, memoizing this
+ * component ensures that we skip rendering individual menu items during general layout / page transitions.
+ */
+const MenuItem: React.FC<MenuItemProps> = memo(({ item, isSidebarOpen }) => {
   const pathname = usePathname();
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(isSidebarOpen);
   const { data: session, status } = useSession();
@@ -107,6 +114,8 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
       )}
     </li>
   );
-};
+});
+
+MenuItem.displayName = "MenuItem";
 
 export default MenuItem;
