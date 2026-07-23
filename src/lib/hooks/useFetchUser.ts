@@ -601,10 +601,13 @@ export function useChangePassword() {
       if (!session?.access_token) {
         throw new Error("No authentication token available");
       }
+      if (!session?.user?.id) {
+        throw new Error("No user session ID available");
+      }
 
       const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
       const response = await axios.put(
-        `${baseUrl}/iam/users/change-password?uuid=15bc2137-0b08-449e-8e7e-c68f2e830bd5`,
+        `${baseUrl}/iam/users/change-password?uuid=${session.user.id}`,
         passwordData,
         {
           headers: {
