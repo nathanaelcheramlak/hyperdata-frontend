@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 import { Session } from "next-auth";
 
 interface UserProfileProps {
@@ -6,7 +6,14 @@ interface UserProfileProps {
   isSidebarOpen: boolean;
 }
 
-const UserProfile: React.FC<UserProfileProps> = ({
+/**
+ * UserProfile component displays the logged-in user profile info in the sidebar footer.
+ * Wrapped with React.memo to prevent unnecessary re-renders of the user profile panel
+ * during sidebar slide/toggle events or general layout state transitions, unless
+ * the authentication session or sidebar visibility changes.
+ * Estimated Performance Impact: Avoids redundant render cycle calculations on sidebar state updates.
+ */
+const UserProfile: React.FC<UserProfileProps> = memo(({
   session,
   isSidebarOpen,
 }) => {
@@ -35,6 +42,8 @@ const UserProfile: React.FC<UserProfileProps> = ({
       )}
     </div>
   );
-};
+});
+
+UserProfile.displayName = "UserProfile";
 
 export default UserProfile;
