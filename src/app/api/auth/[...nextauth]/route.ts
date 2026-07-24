@@ -163,7 +163,9 @@ const authOptions: NextAuthOptions = {
   },
   cookies: {
     sessionToken: {
-      name: "next-auth.session-token",
+      // Security defense-in-depth: Conditionally prefix the session cookie with '__Secure-' in production.
+      // Cookie Prefix Protection prevents non-secure origins or subdomains from overwriting/shadowing this cookie.
+      name: process.env.NODE_ENV === "production" ? "__Secure-next-auth.session-token" : "next-auth.session-token",
       options: {
         httpOnly: true,
         sameSite: "lax",
