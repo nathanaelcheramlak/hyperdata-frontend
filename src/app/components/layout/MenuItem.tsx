@@ -11,7 +11,7 @@ interface MenuItemProps {
   isSidebarOpen: boolean;
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
+const MenuItemComponent: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
   const pathname = usePathname();
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(isSidebarOpen);
   const { data: session, status } = useSession();
@@ -108,5 +108,8 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
     </li>
   );
 };
+
+const MenuItem = React.memo(MenuItemComponent);
+MenuItem.displayName = "MenuItem";
 
 export default MenuItem;
