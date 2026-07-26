@@ -63,7 +63,7 @@ function DialogContent({
         )}
         {...props}
       >
-          <DialogTitle></DialogTitle>
+        <DialogTitle className="sr-only">Dialog Content</DialogTitle>
         {children}
         <DialogPrimitive.Close className="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
           <XIcon className="h-4 w-4" />
