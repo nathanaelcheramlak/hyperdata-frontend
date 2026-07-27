@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 
 interface IconProps {
   iconName: string;
@@ -6,7 +6,7 @@ interface IconProps {
   isActive?: boolean;
 }
 
-const Icons: React.FC<IconProps> = ({
+const Icons: React.FC<IconProps> = memo(({
   iconName,
   className,
   isActive = false,
@@ -255,6 +255,8 @@ const Icons: React.FC<IconProps> = ({
   };
 
   return iconMap[iconName] || null;
-};
+});
+
+Icons.displayName = "Icons";
 
 export default Icons;
