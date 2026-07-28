@@ -37,7 +37,7 @@ declare module "next-auth" {
 }
 
 export const authOptions: NextAuthOptions = {
-  debug: true,
+  debug: process.env.NODE_ENV === 'development',
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -154,7 +154,8 @@ export const authOptions: NextAuthOptions = {
         httpOnly: true,
         sameSite: "lax",
         path: "/",
-        secure: process.env.NODE_ENV === "production" // Secure cookies in production
+        secure: process.env.NODE_ENV === "production", // Secure cookies in production
+        domain: undefined, // Let browser handle domain
       },
     },
   },
