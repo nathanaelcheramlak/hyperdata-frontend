@@ -381,14 +381,19 @@ export default function TopBar({
           {isMobile && (
             <button
               onClick={toggleSidebarAction}
-              className="p-2 text-gray-700 focus:outline-none justify-end"
+              aria-label={isSidebarOpen ? "Close sidebar menu" : "Open sidebar menu"}
+              aria-expanded={isSidebarOpen}
+              className="p-2 text-gray-700 focus-visible:ring-2 focus-visible:ring-primary rounded-md outline-none justify-end"
             >
               <Menu className="h-6 w-6 text-gray-700" />
             </button>
           )}
           <button
-            className="relative p-2 hover:bg-gray-100 rounded-md transition-colors"
+            className="relative p-2 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-primary rounded-md outline-none transition-colors"
             onClick={() => setIsNotificationModalOpen(true)}
+            aria-label={`Notifications, ${notificationCount?.data ?? 0} unread`}
+            aria-haspopup="dialog"
+            aria-expanded={isNotificationModalOpen}
           >
             {/* Notification Bell Icon */}
 
@@ -435,11 +440,17 @@ export default function TopBar({
           )}
         </div>
         <div className="relative">
-          <button onClick={() => setIsModalOpen(!isModalOpen)}>
+          <button
+            onClick={() => setIsModalOpen(!isModalOpen)}
+            aria-label="User profile menu"
+            aria-haspopup="menu"
+            aria-expanded={isModalOpen}
+            className="rounded-full focus-visible:ring-2 focus-visible:ring-primary outline-none"
+          >
             <img
               src={profilePic}
               alt="User"
-              className="w-8 h-8 rounded-full "
+              className="w-8 h-8 rounded-full"
             />
           </button>
 
