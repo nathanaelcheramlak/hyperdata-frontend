@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 
 interface IconProps {
   iconName: string;
@@ -6,11 +6,11 @@ interface IconProps {
   isActive?: boolean;
 }
 
-const Icons: React.FC<IconProps> = ({
+const Icons = memo(function Icons({
   iconName,
   className,
   isActive = false,
-}) => {
+}: IconProps) {
   const strokeColor = isActive ? "#2563EB" : "#3F3F46"; // text-primary (e.g., blue-600) for active, gray for inactive
 
   const iconMap: Record<string, React.ReactNode> = {
@@ -255,6 +255,8 @@ const Icons: React.FC<IconProps> = ({
   };
 
   return iconMap[iconName] || null;
-};
+});
+
+Icons.displayName = "Icons";
 
 export default Icons;
