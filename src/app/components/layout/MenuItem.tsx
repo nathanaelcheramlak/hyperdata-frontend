@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
@@ -11,7 +11,7 @@ interface MenuItemProps {
   isSidebarOpen: boolean;
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
+const MenuItem = memo(function MenuItem({ item, isSidebarOpen }: MenuItemProps) {
   const pathname = usePathname();
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(isSidebarOpen);
   const { data: session, status } = useSession();
@@ -107,6 +107,8 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
       )}
     </li>
   );
-};
+});
+
+MenuItem.displayName = "MenuItem";
 
 export default MenuItem;

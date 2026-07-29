@@ -1,0 +1,3 @@
+## 2025-03-05 - Named Function Wrappers in React.memo for SWC/Next.js Compatibility
+**Learning:** Combining Arrow Functions with TypeScript `React.FC<Props>` signature nested inside `React.memo` (e.g. `const Comp: React.FC<P> = memo(({ p }) => { ... })`) can confuse the SWC transpiler in Next.js, raising syntax parsing errors (`Expected ',', got ';'` on trailing curly braces).
+**Action:** Use named functions inside `memo` (e.g. `const Comp = memo(function Comp({ p }: P) { ... })`) and explicitly assign `Comp.displayName = "Comp";` to ensure smooth compilation and keep debugging transparent in React Developer Tools.
