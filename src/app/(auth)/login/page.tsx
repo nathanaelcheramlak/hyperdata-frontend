@@ -321,7 +321,9 @@ export default function LoginPage() {
                       <button
                         type="button"
                         onClick={() => setShowNewPassword(!showNewPassword)}
-                        className="absolute inset-y-0 right-0 top-0 pr-3 flex items-center text-sm text-gray-600 hover:text-gray-800"
+                        className="absolute inset-y-0 right-0 top-0 pr-3 flex items-center text-sm text-gray-600 hover:text-gray-800 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                        aria-label={showNewPassword ? "Hide password" : "Show password"}
+                        title={showNewPassword ? "Hide password" : "Show password"}
                       >
                         {showNewPassword ? (
                           <EyeClosed className="h-4 w-4" />
@@ -472,7 +474,9 @@ export default function LoginPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute inset-y-0 right-0 top-0 pr-3 flex items-center text-sm text-gray-600 hover:text-gray-800"
+                    className="absolute inset-y-0 right-0 top-0 pr-3 flex items-center text-sm text-gray-600 hover:text-gray-800 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    title={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
                       <EyeClosed className="h-4 w-4" />
