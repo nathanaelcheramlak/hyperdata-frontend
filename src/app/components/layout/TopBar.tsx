@@ -381,14 +381,18 @@ export default function TopBar({
           {isMobile && (
             <button
               onClick={toggleSidebarAction}
-              className="p-2 text-gray-700 focus:outline-none justify-end"
+              className="p-2 text-gray-700 justify-end rounded-md transition-colors hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              aria-label={isSidebarOpen ? "Close navigation menu" : "Open navigation menu"}
+              title={isSidebarOpen ? "Close menu" : "Open menu"}
             >
               <Menu className="h-6 w-6 text-gray-700" />
             </button>
           )}
           <button
-            className="relative p-2 hover:bg-gray-100 rounded-md transition-colors"
+            className="relative p-2 hover:bg-gray-100 rounded-md transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             onClick={() => setIsNotificationModalOpen(true)}
+            aria-label="Open notifications modal"
+            title="Notifications"
           >
             {/* Notification Bell Icon */}
 
@@ -435,11 +439,18 @@ export default function TopBar({
           )}
         </div>
         <div className="relative">
-          <button onClick={() => setIsModalOpen(!isModalOpen)}>
+          <button
+            onClick={() => setIsModalOpen(!isModalOpen)}
+            className="rounded-full transition-all focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            aria-haspopup="true"
+            aria-expanded={isModalOpen}
+            aria-label="User account options menu"
+            title="User Profile Menu"
+          >
             <img
               src={profilePic}
-              alt="User"
-              className="w-8 h-8 rounded-full "
+              alt="User profile"
+              className="w-8 h-8 rounded-full"
             />
           </button>
 

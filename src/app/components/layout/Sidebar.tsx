@@ -91,7 +91,12 @@ const Sidebar: React.FC<SidebarProps> = ({
           />
         )}
         {isMobile && (
-          <button onClick={toggleSidebar} className="p-2">
+          <button
+            onClick={toggleSidebar}
+            className="p-2 rounded-md transition-colors hover:bg-gray-100 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            aria-label="Close navigation menu"
+            title="Close menu"
+          >
             <ArrowLeft className="h-6 w-6 text-gray-700" />
           </button>
         )}
