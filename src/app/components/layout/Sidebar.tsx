@@ -91,7 +91,11 @@ const Sidebar: React.FC<SidebarProps> = ({
           />
         )}
         {isMobile && (
-          <button onClick={toggleSidebar} className="p-2">
+          <button
+            onClick={toggleSidebar}
+            className="p-2"
+            aria-label="Close sidebar"
+          >
             <ArrowLeft className="h-6 w-6 text-gray-700" />
           </button>
         )}
