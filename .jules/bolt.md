@@ -1,0 +1,3 @@
+## 2025-03-04 - Sidebar Sidebar Navigation Optimization
+**Learning:** In layout elements like sidebars, subscribing multiple rendering child nodes (e.g. MenuItem) to heavy global context hooks like `useSession` when the hook's return value is completely unused is a significant source of wasteful rendering cycles. Furthermore, embedding large, static SVG elements/objects inside render lifecycles triggers unnecessary object recreation and recurring garbage collection overhead.
+**Action:** Extract large SVG objects outside of render paths into static React.FC subcomponents, and completely remove unused heavy React context/hook subscriptions from nested children like MenuItem to prevent cascading re-renders.
