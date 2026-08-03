@@ -1,0 +1,3 @@
+## 2025-03-04 - Sidebar Icon Map & MenuItem Context Optimization
+**Learning:** Recreating inline maps (such as a map of SVG icons) during render cycles creates substantial garbage collection and virtual DOM allocation overhead. Additionally, subscribing multiple frequently rendered child components (such as MenuItem) to heavy global contexts (like NextAuth's useSession) triggers unnecessary re-renders when the session context changes, even if the menu elements do not use that context.
+**Action:** Extract heavy JSX maps or use optimized switch-case control structures to return only the requested markup, and memoize child elements while pruning unused heavy hooks to bypass redundant rendering passes.

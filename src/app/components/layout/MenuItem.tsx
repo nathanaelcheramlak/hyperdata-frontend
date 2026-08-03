@@ -1,24 +1,20 @@
-import React, { useState } from "react";
+import React, { useState, memo } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import Icons from "./Icons";
 import { MenuItem as MenuItemType } from "./menuConfig";
-import { useSession } from "next-auth/react";
 
 interface MenuItemProps {
   item: MenuItemType;
   isSidebarOpen: boolean;
 }
 
-const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
+// Optimized with React.memo using a named function to avoid SWC syntax compilation issues.
+// We also removed the unused useSession hook and isAuthenticated variable to eliminate redundant heavy global context subscriptions.
+const MenuItem = memo(function MenuItem({ item, isSidebarOpen }: MenuItemProps) {
   const pathname = usePathname();
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(isSidebarOpen);
-  const { data: session, status } = useSession();
-  
-  // Check if authenticated (status === "authenticated") and has token
-  const isAuthenticated = status === "authenticated" && !!session?.access_token;
-
 
   const toggleSubMenu = () => {
     if (item.subItems) {
@@ -107,6 +103,8 @@ const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
       )}
     </li>
   );
-};
+});
+
+MenuItem.displayName = "MenuItem";
 
 export default MenuItem;
