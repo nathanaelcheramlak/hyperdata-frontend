@@ -64,8 +64,8 @@ function DialogContent({
         {...props}
       >  <DialogTitle></DialogTitle>
         {children}
-        <DialogPrimitive.Close className="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
-          <XIcon className="h-4 w-4" />
+        <DialogPrimitive.Close className="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 outline-hidden focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] disabled:pointer-events-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4">
+          <XIcon />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
       </DialogPrimitive.Content>

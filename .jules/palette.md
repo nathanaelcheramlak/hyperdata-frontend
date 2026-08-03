@@ -1,0 +1,3 @@
+## 2025-03-03 - Custom Dialog and Pagination Accessibility Alignments
+**Learning:** Custom visual variations of base components (like custom modal panels `dialogBig.tsx` and `dialogLeft.tsx` or alternative pagination blocks) can easily drift from the core focus-visible ring styles or screen-reader cues defined in the design system. This leads to poor keyboard or screen reader navigation experiences for icon-only buttons.
+**Action:** When implementing or modifying specialized variants of standard components, always cross-reference their interactive elements (triggers, close buttons, page indicators) with base-level styles, and explicitly verify focus outline classes (`focus-visible:ring-*`) and ARIA labels.
