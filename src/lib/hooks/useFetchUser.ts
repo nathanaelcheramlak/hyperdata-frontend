@@ -601,10 +601,14 @@ export function useChangePassword() {
       if (!session?.access_token) {
         throw new Error("No authentication token available");
       }
+      if (!session?.user?.id) {
+        throw new Error("No user ID available in session");
+      }
 
       const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+      // Secure: dynamically fetching user ID from NextAuth session instead of a hardcoded UUID
       const response = await axios.put(
-        `${baseUrl}/iam/users/change-password?uuid=15bc2137-0b08-449e-8e7e-c68f2e830bd5`,
+        `${baseUrl}/iam/users/change-password?uuid=${session.user.id}`,
         passwordData,
         {
           headers: {
@@ -639,10 +643,14 @@ export function useChangeimage() {
       if (!session?.access_token) {
         throw new Error("No authentication token available");
       }
+      if (!session?.user?.id) {
+        throw new Error("No user ID available in session");
+      }
 
       const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+      // Secure: dynamically fetching user ID from NextAuth session instead of an empty id
       const response = await axios.post(
-        `${baseUrl}/iam/users/change-password?id=""`,
+        `${baseUrl}/iam/users/change-password?id=${session.user.id}`,
         passwordData,
         {
           headers: {
