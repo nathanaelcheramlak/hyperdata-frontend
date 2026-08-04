@@ -1,0 +1,3 @@
+## 2025-03-05 - Pagination and Dialog Close Button Keyboard Accessibility
+**Learning:** Custom UI component variants (like DialogBig and DialogLeft) and custom pagination builders often drift away from baseline accessibility features of primitive components, leading to missing aria-labels, aria-current markers, and keyboard focus states.
+**Action:** Always ensure custom pagination controls include descriptive aria-labels and appropriate aria-current markers, and that any derivative close/interactive elements inherit the design system's baseline focus styles (`focus:ring-2`, `focus:outline-hidden`) to provide seamless keyboard navigation.
