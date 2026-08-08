@@ -598,13 +598,13 @@ export function useChangePassword() {
   const { data: session } = useSession();
   return useMutation({
     mutationFn: async (passwordData: UpdatePassword) => {
-      if (!session?.access_token) {
+      if (!session?.access_token || !session?.user?.id) {
         throw new Error("No authentication token available");
       }
 
       const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
       const response = await axios.put(
-        `${baseUrl}/iam/users/change-password?uuid=15bc2137-0b08-449e-8e7e-c68f2e830bd5`,
+        `${baseUrl}/iam/users/change-password?uuid=${session.user.id}`,
         passwordData,
         {
           headers: {
@@ -635,18 +635,19 @@ export function useChangePassword() {
 export function useChangeimage() {
   const { data: session } = useSession();
   return useMutation({
-    mutationFn: async (passwordData: UpdatePassword) => {
-      if (!session?.access_token) {
+    mutationFn: async (formData: FormData) => {
+      if (!session?.access_token || !session?.user?.id) {
         throw new Error("No authentication token available");
       }
 
       const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-      const response = await axios.post(
-        `${baseUrl}/iam/users/change-password?id=""`,
-        passwordData,
+      const response = await axios.put(
+        `${baseUrl}/iam/users/profile?uuid=${session.user.id}`,
+        formData,
         {
           headers: {
             Authorization: `Bearer ${session.access_token}`,
+            "Content-Type": "multipart/form-data",
           },
         }
       );
@@ -654,14 +655,14 @@ export function useChangeimage() {
     },
     onSuccess: () => {
       toast.success("Success", {
-        description: "Password changed successfully",
+        description: "Profile picture updated successfully",
       });
     },
     onError: (error) => {
       if (axios.isAxiosError(error)) {
         toast.error("Error", {
           description:
-            error.response?.data?.message || "Failed to change password",
+            error.response?.data?.message || "Failed to update profile picture",
         });
       }
     },
