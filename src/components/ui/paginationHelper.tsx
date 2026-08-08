@@ -34,6 +34,8 @@ export const renderPaginationButtons = ({
         }
         size="sm"
         onClick={() => onPageChange(pageNumber)}
+        aria-label={`Go to page ${pageNumber}`}
+        aria-current={currentPage === pageNumber ? "page" : undefined}
       >
         {pageNumber}
       </Button>
@@ -52,6 +54,8 @@ export const renderPaginationButtons = ({
       }
       size="sm"
       onClick={() => onPageChange(1)}
+      aria-label="Go to page 1"
+      aria-current={currentPage === 1 ? "page" : undefined}
     >
       1
     </Button>
@@ -72,17 +76,20 @@ export const renderPaginationButtons = ({
   
   for (let i = startPage; i <= endPage; i++) {
     if (i !== 1 && i !== totalPages) {
+      const pageNum = i;
       pages.push(
         <Button
-          key={i}
-          variant={currentPage === i ? buttonVariant.active : buttonVariant.inactive}
+          key={pageNum}
+          variant={currentPage === pageNum ? buttonVariant.active : buttonVariant.inactive}
           className={
-            currentPage === i ? buttonClassName.active : buttonClassName.inactive
+            currentPage === pageNum ? buttonClassName.active : buttonClassName.inactive
           }
           size="sm"
-          onClick={() => onPageChange(i)}
+          onClick={() => onPageChange(pageNum)}
+          aria-label={`Go to page ${pageNum}`}
+          aria-current={currentPage === pageNum ? "page" : undefined}
         >
-          {i}
+          {pageNum}
         </Button>
       );
     }
@@ -108,6 +115,8 @@ export const renderPaginationButtons = ({
         }
         size="sm"
         onClick={() => onPageChange(totalPages)}
+        aria-label={`Go to page ${totalPages}`}
+        aria-current={currentPage === totalPages ? "page" : undefined}
       >
         {totalPages}
       </Button>
