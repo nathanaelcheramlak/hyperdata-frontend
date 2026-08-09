@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import Icons from "./Icons";
 import { MenuItem as MenuItemType } from "./menuConfig";
-import { useSession } from "next-auth/react";
 
 interface MenuItemProps {
   item: MenuItemType;
@@ -14,11 +13,6 @@ interface MenuItemProps {
 const MenuItem: React.FC<MenuItemProps> = ({ item, isSidebarOpen }) => {
   const pathname = usePathname();
   const [isSubMenuOpen, setIsSubMenuOpen] = useState(isSidebarOpen);
-  const { data: session, status } = useSession();
-  
-  // Check if authenticated (status === "authenticated") and has token
-  const isAuthenticated = status === "authenticated" && !!session?.access_token;
-
 
   const toggleSubMenu = () => {
     if (item.subItems) {
