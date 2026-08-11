@@ -1,0 +1,3 @@
+## 2025-02-15 - Accessible Pagination Controllers
+**Learning:** Icon-only navigation and control components (such as pagination chevron buttons) are completely unlabelled for assistive technologies unless explicit `aria-label` attributes are supplied. Standardizing screen-reader friendly descriptive names for previous and next buttons ensures screen-reader accessibility without visually impacting the clean layout.
+**Action:** When adding or maintaining interactive, icon-only buttons in pagination or table-control headers, always supply localized or clear `aria-label` values so screen readers can narrate their purpose.
