@@ -1,0 +1,3 @@
+## 2025-03-05 - Avoid Subscribing Sidebar MenuItem Nodes to Global Auth Context
+**Learning:** In Sidebar navigation menus, frequently rendered individual menu elements should not subscribe to heavy global context hooks like NextAuth's `useSession` when the session data is unused. This triggers redundant context subscriptions and wasteful re-renders on every tick/heartbeat of the authentication session.
+**Action:** Always inspect child elements of global navigation layout components, and remove unused global context subscriptions (e.g. `useSession`) to avoid recurring garbage collection and rendering overhead in layout component trees.
