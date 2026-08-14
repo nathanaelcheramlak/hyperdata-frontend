@@ -50,10 +50,11 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(Math.max(1, pagination.page - 1))}
           disabled={pagination.page <= 1}
+          aria-label="Go to previous page"
         >
           <ChevronLeftIcon className="w-4 h-4" />
         </Button>
-{renderPaginationButtons({
+        {renderPaginationButtons({
           currentPage: pagination.page,
           totalPages: pagination.pageCount,
           onPageChange: pagination.setPage,
@@ -62,6 +63,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(pagination.page + 1)}
           disabled={pagination.page >= pagination.pageCount}
+          aria-label="Go to next page"
         >
           <ChevronRightIcon className="md:w-4 md:h-4 w-2 h-2" />
         </Button>
