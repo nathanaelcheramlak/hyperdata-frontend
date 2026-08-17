@@ -113,12 +113,14 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={handleSearchToggle}
+            aria-label="Search notifications"
             className="p-2 hover:bg-gray-100 rounded-md transition-colors"
           >
             <Search className="h-4 w-4 text-gray-500" />
           </button>
           <button
             onClick={() => setShowFilter(!showFilter)}
+            aria-label="Filter notifications"
             className="p-2 hover:bg-gray-100 rounded-md transition-colors"
           >
             <svg
@@ -156,6 +158,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
                  {searchQuery && (
                    <button
                      onClick={() => setSearchQuery("")}
+                     aria-label="Clear search"
                      className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
                    >
                      <X className="h-4 w-4" />

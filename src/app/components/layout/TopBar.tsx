@@ -381,12 +381,14 @@ export default function TopBar({
           {isMobile && (
             <button
               onClick={toggleSidebarAction}
+              aria-label="Toggle sidebar"
               className="p-2 text-gray-700 focus:outline-none justify-end"
             >
               <Menu className="h-6 w-6 text-gray-700" />
             </button>
           )}
           <button
+            aria-label="Notifications"
             className="relative p-2 hover:bg-gray-100 rounded-md transition-colors"
             onClick={() => setIsNotificationModalOpen(true)}
           >
@@ -435,7 +437,7 @@ export default function TopBar({
           )}
         </div>
         <div className="relative">
-          <button onClick={() => setIsModalOpen(!isModalOpen)}>
+          <button onClick={() => setIsModalOpen(!isModalOpen)} aria-label="User profile menu">
             <img
               src={profilePic}
               alt="User"
