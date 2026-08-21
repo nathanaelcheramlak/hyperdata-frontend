@@ -1,14 +1,4 @@
-import {
-  Eye,
-  Users,
-  ArrowUp,
-  ArrowDown,
-  ArrowUpDown,
-  Loader2,
-  PersonStanding,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 interface PaginationProps {
   pageCount: number;
@@ -20,6 +10,7 @@ interface PaginationProps {
 }
 import { Button } from "@/components/ui/button";
 import { renderPaginationButtons } from "@/components/ui/paginationHelper";
+
 export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
   pagination,
 }) => {
@@ -34,8 +25,9 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
             pagination.setPageSize(newSize);
             pagination.setPage(1);
           }}
-          className="border  border-gray-100 rounded-md md:text-sm text-xs px-2 py-1 bg-white"
+          className="border border-gray-100 rounded-md md:text-sm text-xs px-2 py-1 bg-white"
           title="Page Size"
+          aria-label="Page size"
         >
           {[5, 7, 10, 20, 30, 50].map((size) => (
             <option key={size} value={size}>
@@ -52,10 +44,11 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(Math.max(1, pagination.page - 1))}
           disabled={pagination.page <= 1}
+          aria-label="Previous page"
         >
           <ChevronLeftIcon className="w-4 h-4" />
         </Button>
-{renderPaginationButtons({
+        {renderPaginationButtons({
           currentPage: pagination.page,
           totalPages: pagination.pageCount,
           onPageChange: pagination.setPage,
@@ -64,6 +57,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(pagination.page + 1)}
           disabled={pagination.page >= pagination.pageCount}
+          aria-label="Next page"
         >
           <ChevronRightIcon className="md:w-4 md:h-4 w-2 h-2" />
         </Button>
