@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import EditTaskInstruction from "./editTaskInstruction";
+import { isValidSafeUrl } from "@/lib/utils";
 interface InstructionViewProps {
   onCancel: () => void;
   open: boolean;
@@ -90,13 +91,13 @@ const InstructionView: React.FC<InstructionViewProps> = ({
       </div>
 
       {/* Video Link (if available) */}
-      {taskInstructions.video_instruction_url && (
+      {isValidSafeUrl(taskInstructions.video_instruction_url) && (
         <div className="mt-4 bg-gray-100 p-4 rounded-lg  flex items-center">
           <span className="mr-2">🔗</span>
           <div>
             <p className="font-semibold">Video Link</p>
             <a
-              href={taskInstructions.video_instruction_url}
+              href={taskInstructions.video_instruction_url!}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
@@ -106,13 +107,13 @@ const InstructionView: React.FC<InstructionViewProps> = ({
           </div>
         </div>
       )}
-      {taskInstructions.audio_instruction_url && (
+      {isValidSafeUrl(taskInstructions.audio_instruction_url) && (
         <div className="mt-4 bg-gray-100 p-4 rounded-lg  flex items-center">
           <span className="mr-2">🔗</span>
           <div>
             <p className="font-semibold">Audio Link</p>
             <a
-              href={taskInstructions.audio_instruction_url}
+              href={taskInstructions.audio_instruction_url!}
               target="_blank"
               rel="noopener noreferrer"
               className="text-primary hover:underline"
