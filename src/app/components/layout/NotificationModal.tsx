@@ -9,6 +9,7 @@ import {
   type Notification,
 } from "@/lib/hooks/useNotifications";
 import { formatDistanceToNow } from "date-fns";
+import { isValidSafeUrl } from "@/lib/utils";
 
 interface NotificationModalProps {
   isOpen: boolean;
@@ -77,7 +78,7 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
       markAsReadMutation.mutate(notification.id);
     }
 
-    if (notification.action_url) {
+    if (notification.action_url && isValidSafeUrl(notification.action_url)) {
       window.location.href = notification.action_url;
     }
   };
