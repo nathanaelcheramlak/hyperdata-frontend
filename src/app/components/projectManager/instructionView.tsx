@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import EditTaskInstruction from "./editTaskInstruction";
+import { isValidSafeUrl } from "@/lib/utils";
 interface InstructionViewProps {
   onCancel: () => void;
   open: boolean;
@@ -95,14 +96,20 @@ const InstructionView: React.FC<InstructionViewProps> = ({
           <span className="mr-2">🔗</span>
           <div>
             <p className="font-semibold">Video Link</p>
-            <a
-              href={taskInstructions.video_instruction_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {taskInstructions.video_instruction_url}
-            </a>
+            {isValidSafeUrl(taskInstructions.video_instruction_url) ? (
+              <a
+                href={taskInstructions.video_instruction_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {taskInstructions.video_instruction_url}
+              </a>
+            ) : (
+              <span className="text-gray-500 break-all">
+                {taskInstructions.video_instruction_url} (Invalid URL)
+              </span>
+            )}
           </div>
         </div>
       )}
@@ -111,14 +118,20 @@ const InstructionView: React.FC<InstructionViewProps> = ({
           <span className="mr-2">🔗</span>
           <div>
             <p className="font-semibold">Audio Link</p>
-            <a
-              href={taskInstructions.audio_instruction_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              {taskInstructions.audio_instruction_url}
-            </a>
+            {isValidSafeUrl(taskInstructions.audio_instruction_url) ? (
+              <a
+                href={taskInstructions.audio_instruction_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
+                {taskInstructions.audio_instruction_url}
+              </a>
+            ) : (
+              <span className="text-gray-500 break-all">
+                {taskInstructions.audio_instruction_url} (Invalid URL)
+              </span>
+            )}
           </div>
         </div>
       )}
