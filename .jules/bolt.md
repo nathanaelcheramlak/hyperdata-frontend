@@ -1,0 +1,3 @@
+## 2025-05-18 - NotificationModal Render Optimization & VDOM Overhead
+**Learning:** React components containing large inline SVGs (100+ path elements) and list array processing functions recalculate and allocate hundreds of VDOM nodes and string objects on every render pass. Extracting static SVGs outside the component tree into memoized functional components and computing search string lowercasing once outside `.filter()` loops dramatically reduces garbage collection overhead and render times.
+**Action:** Always extract multi-path static inline SVGs and string lowercasing logic outside component render bodies or memoized loops.
