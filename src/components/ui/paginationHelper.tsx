@@ -34,6 +34,8 @@ export const renderPaginationButtons = ({
         }
         size="sm"
         onClick={() => onPageChange(pageNumber)}
+        aria-label={`Page ${pageNumber}`}
+        aria-current={currentPage === pageNumber ? "page" : undefined}
       >
         {pageNumber}
       </Button>
@@ -52,6 +54,8 @@ export const renderPaginationButtons = ({
       }
       size="sm"
       onClick={() => onPageChange(1)}
+      aria-label="Page 1"
+      aria-current={currentPage === 1 ? "page" : undefined}
     >
       1
     </Button>
@@ -81,6 +85,8 @@ export const renderPaginationButtons = ({
           }
           size="sm"
           onClick={() => onPageChange(i)}
+          aria-label={`Page ${i}`}
+          aria-current={currentPage === i ? "page" : undefined}
         >
           {i}
         </Button>
@@ -108,6 +114,8 @@ export const renderPaginationButtons = ({
         }
         size="sm"
         onClick={() => onPageChange(totalPages)}
+        aria-label={`Page ${totalPages}`}
+        aria-current={currentPage === totalPages ? "page" : undefined}
       >
         {totalPages}
       </Button>
