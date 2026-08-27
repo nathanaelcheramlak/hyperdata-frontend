@@ -36,6 +36,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           }}
           className="border  border-gray-100 rounded-md md:text-sm text-xs px-2 py-1 bg-white"
           title="Page Size"
+          aria-label="Select page size"
         >
           {[5, 7, 10, 20, 30, 50].map((size) => (
             <option key={size} value={size}>
@@ -50,6 +51,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(Math.max(1, pagination.page - 1))}
           disabled={pagination.page <= 1}
+          aria-label="Previous page"
         >
           <ChevronLeftIcon className="w-4 h-4" />
         </Button>
@@ -62,6 +64,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
           size="sm"
           onClick={() => pagination.setPage(pagination.page + 1)}
           disabled={pagination.page >= pagination.pageCount}
+          aria-label="Next page"
         >
           <ChevronRightIcon className="md:w-4 md:h-4 w-2 h-2" />
         </Button>
