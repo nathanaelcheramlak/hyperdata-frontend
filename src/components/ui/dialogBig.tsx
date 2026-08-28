@@ -65,7 +65,7 @@ function DialogContent({
       >
           <DialogTitle></DialogTitle>
         {children}
-        <DialogPrimitive.Close className="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+        <DialogPrimitive.Close className="absolute top-4 right-4 rounded-xs text-gray-500 opacity-70 transition-opacity hover:opacity-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           <XIcon className="h-4 w-4" />
           <span className="sr-only">Close</span>
         </DialogPrimitive.Close>
