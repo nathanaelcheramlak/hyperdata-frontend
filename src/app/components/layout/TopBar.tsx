@@ -334,6 +334,7 @@ export default function TopBar({
           <div className="flex items-center gap-3">
             <button
               onClick={handleBackClick}
+              aria-label="Go back"
               className="flex items-center gap-2 px-3 py-2 text-gray-600 hover:text-gray-800 hover:bg-gray-100 rounded-md transition-colors"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -381,12 +382,14 @@ export default function TopBar({
           {isMobile && (
             <button
               onClick={toggleSidebarAction}
+              aria-label="Toggle sidebar"
               className="p-2 text-gray-700 focus:outline-none justify-end"
             >
               <Menu className="h-6 w-6 text-gray-700" />
             </button>
           )}
           <button
+            aria-label="Notifications"
             className="relative p-2 hover:bg-gray-100 rounded-md transition-colors"
             onClick={() => setIsNotificationModalOpen(true)}
           >
@@ -435,10 +438,13 @@ export default function TopBar({
           )}
         </div>
         <div className="relative">
-          <button onClick={() => setIsModalOpen(!isModalOpen)}>
+          <button
+            onClick={() => setIsModalOpen(!isModalOpen)}
+            aria-label="User menu"
+          >
             <img
               src={profilePic}
-              alt="User"
+              alt="User profile picture"
               className="w-8 h-8 rounded-full "
             />
           </button>
