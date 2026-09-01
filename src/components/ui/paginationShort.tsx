@@ -48,6 +48,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
       <div className="flex gap-1">
         <Button
           size="sm"
+          aria-label="Previous page"
           onClick={() => pagination.setPage(Math.max(1, pagination.page - 1))}
           disabled={pagination.page <= 1}
         >
@@ -60,6 +61,7 @@ export const PaginationControls: React.FC<{ pagination: PaginationProps }> = ({
         })}
         <Button
           size="sm"
+          aria-label="Next page"
           onClick={() => pagination.setPage(pagination.page + 1)}
           disabled={pagination.page >= pagination.pageCount}
         >
