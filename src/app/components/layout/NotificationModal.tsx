@@ -78,7 +78,16 @@ const NotificationModal: React.FC<NotificationModalProps> = ({
     }
 
     if (notification.action_url) {
-      window.location.href = notification.action_url;
+      // Security check: ensure action_url is a relative path starting with '/'
+      // to prevent XSS (javascript:) and open redirect vulnerabilities.
+      const isRelativeUrl =
+        notification.action_url.startsWith("/") &&
+        !notification.action_url.startsWith("//") &&
+        !notification.action_url.startsWith("/\\");
+
+      if (isRelativeUrl) {
+        window.location.href = notification.action_url;
+      }
     }
   };
 
