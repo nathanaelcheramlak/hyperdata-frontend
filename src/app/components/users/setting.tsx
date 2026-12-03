@@ -795,12 +795,12 @@ export default function SettingsDetailPage() {
           <form onSubmit={handleSecuritySubmit}>
             <div className="space-y-4 mb-6">
               <div>
+                <label className="block font-semibold text-gray-700 mb-2">
+                  Current Password
+                </label>
                 <div className="relative">
-                  <label className="block font-semibold text-gray-700 mb-2">
-                    Current Password
-                  </label>
                   <input
-                    type={showNewPassword ? "text" : "password"}
+                    type={showPassword ? "text" : "password"}
                     name="currentPassword"
                     value={security.currentPassword}
                     onChange={(e) =>
@@ -814,9 +814,10 @@ export default function SettingsDetailPage() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute mt-5 inset-y-0 right-0 top-0 pr-5 flex items-center text-sm text-gray-600 hover:text-gray-800"
+                    aria-label="Toggle current password visibility"
+                    className="absolute inset-y-0 right-0 top-0 pr-5 flex items-center text-sm text-gray-600 hover:text-gray-800"
                   >
-                    {showNewPassword ? (
+                    {showPassword ? (
                       <EyeClosed className="h-4 w-4" />
                     ) : (
                       <Eye className="h-4 w-4" />
@@ -828,32 +829,60 @@ export default function SettingsDetailPage() {
                 <label className="block text-gray-700 mb-2 font-semibold">
                   New Password
                 </label>
-                <input
-                  type="password"
-                  name="newPassword"
-                  value={security.newPassword}
-                  onChange={(e) =>
-                    setSecurity({ ...security, newPassword: e.target.value })
-                  }
-                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
-                />
+                <div className="relative">
+                  <input
+                    type={showNewPassword ? "text" : "password"}
+                    name="newPassword"
+                    value={security.newPassword}
+                    onChange={(e) =>
+                      setSecurity({ ...security, newPassword: e.target.value })
+                    }
+                    className="w-full p-2 pr-10 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowNewPassword(!showNewPassword)}
+                    aria-label="Toggle new password visibility"
+                    className="absolute inset-y-0 right-0 top-0 pr-5 flex items-center text-sm text-gray-600 hover:text-gray-800"
+                  >
+                    {showNewPassword ? (
+                      <EyeClosed className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
               <div>
                 <label className="block text-gray-700 mb-2 font-semibold">
                   Confirm Password
                 </label>
-                <input
-                  type="password"
-                  name="confirmPassword"
-                  value={security.confirmPassword}
-                  onChange={(e) =>
-                    setSecurity({
-                      ...security,
-                      confirmPassword: e.target.value,
-                    })
-                  }
-                  className="w-full p-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
-                />
+                <div className="relative">
+                  <input
+                    type={showConfirmPassword ? "text" : "password"}
+                    name="confirmPassword"
+                    value={security.confirmPassword}
+                    onChange={(e) =>
+                      setSecurity({
+                        ...security,
+                        confirmPassword: e.target.value,
+                      })
+                    }
+                    className="w-full p-2 pr-10 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                    aria-label="Toggle confirm password visibility"
+                    className="absolute inset-y-0 right-0 top-0 pr-5 flex items-center text-sm text-gray-600 hover:text-gray-800"
+                  >
+                    {showConfirmPassword ? (
+                      <EyeClosed className="h-4 w-4" />
+                    ) : (
+                      <Eye className="h-4 w-4" />
+                    )}
+                  </button>
+                </div>
               </div>
             </div>
             <div className="flex justify-end space-x-4">

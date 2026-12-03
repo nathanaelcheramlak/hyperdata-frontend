@@ -1,0 +1,3 @@
+## 2025-07-21 - Password Visibility and Alignment in Forms
+**Learning:** In form interfaces with show/hide password buttons, standardizing on a clean state variable binding prevents bugs where one toggle triggers visibility in another field. Additionally, wrapping only the input and toggle button in a `relative` container—and keeping the `<label>` outside of it—removes layout misalignment and prevents hacky margin/position adjustments.
+**Action:** Always place form field labels outside the `relative` container of the input to ensure accurate vertical alignment of helper icons/toggles, and verify each toggle button has a dedicated state variable and correct ARIA label.
